@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIR ET BLANC — 静寂が語る、一夜限りの建築体験(これはフィクションのLPです)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: 高級明朝体（しっぽり明朝 & Noto Serif JP） & 欧文セリフ（Cormorant Garamond） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Noto+Serif+JP:wght@300;400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0a0a0a',
+                        charcoal: '#141414',
+                        alabaster: '#f8f8f8',
+                        stone: '#e5e5e5',
+                        ash: '#888888',
+                    },
+                    fontFamily: {
+                        mincho: ['"Shippori Mincho"', '"Noto Serif JP"', 'serif'],
+                        serifEn: ['"Cormorant Garamond"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* カスタムスタイル：縦書き・モノクロームフィルター・繊細なアニメーション */
+        body {
+            background-color: #0a0a0a;
+            color: #f8f8f8;
+            font-family: 'Shippori Mincho', 'Noto Serif JP', serif;
+            letter-spacing: 0.08em;
+            overflow-x: hidden;
+        }
+
+        /* 縦書き設定（PC・タブレット以上で適用） */
+        @media (min-width: 768px) {
+            .vertical-text {
+                writing-mode: vertical-rl;
+                text-orientation: upright;
+            }
+        }
+
+        /* AI生成風のハイコントラスト・モノクロ建築写真フィルター */
+        .monochrome-arch {
+            filter: grayscale(100%) contrast(120%) brightness(85%);
+            transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1), filter 1.2s ease;
+        }
+        .group:hover .monochrome-arch {
+            transform: scale(1.04);
+            filter: grayscale(100%) contrast(130%) brightness(95%);
+        }
+
+        /* ファーストビューのゆっくりとしたズームアニメーション */
+        @keyframes slowZoom {
+            0% { transform: scale(1.0); }
+            100% { transform: scale(1.08); }
+        }
+        .hero-bg-zoom {
+            animation: slowZoom 22s ease-in-out infinite alternate;
+        }
+
+        /* スクロールフェードイン用クラス */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* スクロール誘導の縦線アニメーション */
+        @keyframes scrollLine {
+            0% { transform: scaleY(0); transform-origin: top; }
+            50% { transform: scaleY(1); transform-origin: top; }
+            50.1% { transform: scaleY(1); transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+        .animate-scroll-line {
+            animation: scrollLine 2.4s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+        }
+
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333333;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #666666;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-white selection:text-obsidian">
+
+    <!-- ナビゲーションヘッダー -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-700 py-6 px-6 md:px-14 flex justify-between items-center border-b border-transparent">
+        <a href="#" class="flex flex-col group">
+            <span class="font-serifEn text-xl md:text-2xl tracking-[0.25em] text-alabaster font-light">NOIR ET BLANC</span>
+            <span class="text-[10px] tracking-[0.35em] text-ash mt-0.5">PRIVATE ARCHITECTURAL EXHIBITION</span>
+        </a>
+
+        <!-- PCメニュー -->
+        <nav class="hidden md:flex items-center space-x-10 text-xs tracking-[0.25em]">
+            <a href="#concept" class="text-alabaster/80 hover:text-white transition-colors py-2">思想</a>
+            <a href="#program" class="text-alabaster/80 hover:text-white transition-colors py-2">催事</a>
+            <a href="#venue" class="text-alabaster/80 hover:text-white transition-colors py-2">建築</a>
+            <a href="#reservation" class="border border-white/40 px-6 py-2.5 text-alabaster hover:bg-white hover:text-obsidian transition-all duration-500">
+                招待予約
+            </a>
+        </nav>
+
+        <!-- モバイル用予約ボタン -->
+        <a href="#reservation" class="md:hidden border border-white/50 px-4 py-2 text-xs tracking-[0.2em] text-alabaster">
+            予約
+        </a>
+    </header>
+
+    <!-- 1. ファーストビュー (Heroセクション) -->
+    <section class="relative w-full h-screen min-h-[680px] flex items-center justify-center overflow-hidden bg-obsidian">
+        <!-- AI生成イメージの白黒モダン邸宅背景 -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85" 
+                onerror="this.src='https://placehold.co/1920x1080/111111/444444?text=NOIR+ET+BLANC+RESIDENCE'"
+                alt="白と黒のコントラストが際立つモダン邸宅" 
+                class="w-full h-full object-cover monochrome-arch hero-bg-zoom opacity-65"
+            >
+            <!-- 重厚なグラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-b from-obsidian/70 via-obsidian/40 to-obsidian"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian/80 via-transparent to-obsidian/60"></div>
+        </div>
+
+        <!-- メインコピー & 縦書き装飾 -->
+        <div class="relative z-10 max-w-6xl w-full mx-auto px-6 md:px-14 flex flex-col md:flex-row justify-between items-center md:items-end h-[72%]">
+            <!-- 左側：メインタイトルと開催概要 -->
+            <div class="text-left max-w-2xl mt-16 md:mt-0">
+                <p class="font-serifEn text-xs md:text-sm tracking-[0.35em] text-ash uppercase mb-6 reveal">
+                    2026.12.24 — 12.26 / MINAMI-AOYAMA, TOKYO
+                </p>
+                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-[3.4rem] font-medium leading-[1.65] tracking-[0.18em] text-alabaster mb-8 reveal" style="transition-delay: 150ms;">
+                    静寂が語る、<br>
+                    一夜限りの建築体験。
+                </h1>
+                <p class="text-xs sm:text-sm md:text-base text-alabaster/75 leading-[2.2] tracking-[0.14em] max-w-lg reveal" style="transition-delay: 300ms;">
+                    光と影の境界線のみで構成された、白と黒の私邸。<br>
+                    限られたゲストのためだけに扉が開かれる、3日間のプライベート・エキシビション。(これはフィクションのLPです)
+                </p>
+            </div>
+
+            <!-- 右側：日本語縦書きの詩的フレーズ -->
+            <div class="hidden md:flex items-start space-x-6 h-80 reveal" style="transition-delay: 450ms;">
+                <p class="vertical-text text-sm tracking-[0.4em] text-alabaster/80 leading-loose border-l border-white/20 pl-4">
+                    色彩を削ぎ落とした先に現れる、純粋なる空間の余白。
+                </p>
+                <p class="vertical-text text-xs tracking-[0.35em] text-ash leading-loose pt-8">
+                    白黒の邸宅にて　二〇二六年冬
+                </p>
+            </div>
+        </div>
+
+        <!-- スクロール誘導インジケーター -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center">
+            <span class="font-serifEn text-[10px] tracking-[0.35em] text-ash mb-3">SCROLL</span>
+            <div class="w-[1px] h-12 bg-white/20 overflow-hidden">
+                <div class="w-full h-full bg-white animate-scroll-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Concept (コンセプト) — 白ベースセクションで明暗のコントラストを演出 -->
+    <section id="concept" class="bg-alabaster text-obsidian py-28 md:py-40 px-6 md:px-14 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 items-start">
+                
+                <!-- 左カラム：セクション番号と縦書き見出し -->
+                <div class="md:col-span-4 flex md:justify-center items-start reveal">
+                    <div class="flex flex-row md:flex-col items-center md:items-start gap-6">
+                        <span class="font-serifEn text-xs tracking-[0.35em] text-ash">01 / CONCEPT</span>
+                        <h2 class="vertical-text text-2xl md:text-3xl font-medium tracking-[0.35em] leading-relaxed text-obsidian md:h-72 border-l-0 md:border-l border-obsidian/20 md:pl-6">
+                            無彩色の美学と静謐
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- 右カラム：ストーリー本文と建築ディテール写真 -->
+                <div class="md:col-span-8 space-y-12 reveal" style="transition-delay: 150ms;">
+                    <h3 class="text-xl md:text-2xl font-medium leading-[2] tracking-[0.15em] text-obsidian">
+                        世界から色が消えたとき、<br class="hidden sm:inline">建築はもっとも雄弁に語り始める。
+                    </h3>
+                    
+                    <div class="space-y-6 text-sm md:text-[15px] leading-[2.4] tracking-[0.12em] text-obsidian/80">
+                        <p>
+                            現代の都市は、過剰な色彩と情報に満ちています。本イベントの舞台となる私邸「VILLA MONOCHROME」は、漆黒の玄武岩と純白の漆喰、そして計算し尽くされた自然光の陰影のみによって設計されました。
+                        </p>
+                        <p>
+                            AIによる空間シミュレーションと日本の伝統的な左官技術が融合したこの邸宅で、私たちは「何もないことの豊かさ」を問いかけます。日中から黄昏、そして深い漆黒の夜へと移ろう光の変化とともに、建築そのものが芸術作品へと昇華する瞬間をご体感ください。
+                        </p>
+                    </div>
+
+                    <!-- モノクロ建築のディテール画像 -->
+                    <div class="pt-6 group overflow-hidden">
+                        <div class="overflow-hidden bg-obsidian">
+                            <img 
+                                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85" 
+                                onerror="this.src='https://placehold.co/1200x700/e5e5e5/111111?text=MONOCHROME+INTERIOR'"
+                                alt="白と黒のミニマルな建築内部" 
+                                class="w-full h-[320px] md:h-[440px] object-cover monochrome-arch"
+                            >
+                        </div>
+                        <div class="flex justify-between items-center mt-4 text-[11px] tracking-[0.2em] text-ash">
+                            <span>FIG 01. SHADOW &amp; LIGHT STUDY — LIVING GALLERY</span>
+                            <span class="font-serifEn">ARCHITECTURAL ARCHIVE</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Event Program (イベントプログラム) — 漆黒ベースセクション -->
+    <section id="program" class="bg-obsidian text-alabaster py-28 md:py-40 px-6 md:px-14 border-t border-white/10">
+        <div class="max-w-6xl mx-auto">
+            <!-- セクションヘッダー -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 pb-8 border-b border-white/15 reveal">
+                <div>
+                    <span class="font-serifEn text-xs tracking-[0.35em] text-ash block mb-3">02 / EXHIBITION &amp; PROGRAM</span>
+                    <h2 class="text-2xl md:text-4xl font-medium tracking-[0.2em]">三つの体験プログラム</h2>
+                </div>
+                <p class="text-xs md:text-sm text-ash tracking-[0.15em] mt-4 md:mt-0">
+                    各回定員12名様限定の完全入れ替え制にてご案内いたします。
+                </p>
+            </div>
+
+            <!-- 3つのプログラムカード -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                
+                <!-- プログラム I -->
+                <article class="group border border-white/15 bg-charcoal/50 p-8 md:p-10 flex flex-col justify-between hover:border-white/50 transition-colors duration-700 reveal">
+                    <div>
+                        <div class="flex justify-between items-center mb-8">
+                            <span class="font-serifEn text-2xl italic text-ash">I</span>
+                            <span class="text-[11px] tracking-[0.25em] text-ash border border-white/20 px-3 py-1">16:00 — 17:30</span>
+                        </div>
+                        <div class="overflow-hidden mb-8 bg-black h-48">
+                            <img 
+                                src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" 
+                                onerror="this.src='https://placehold.co/600x400/141414/888888?text=PROGRAM+I'"
+                                alt="光と影のインスタレーション" 
+                                class="w-full h-full object-cover monochrome-arch"
+                            >
+                        </div>
+                        <h3 class="text-lg md:text-xl font-medium tracking-[0.18em] mb-4">
+                            黄昏の陰影鑑賞会
+                        </h3>
+                        <p class="text-xs md:text-sm text-alabaster/70 leading-[2.1] tracking-[0.1em]">
+                            西日が白い壁面に鋭い幾何学模様を刻む薄暮の時間。音響作家による微細なアンビエントサウンドと共に、刻一刻と変化する空間の表情を静かに鑑賞します。
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-white/10 text-[11px] tracking-[0.2em] text-ash">
+                        SOUND &amp; LIGHT INSTALLATION
+                    </div>
+                </article>
+
+                <!-- プログラム II -->
+                <article class="group border border-white/15 bg-charcoal/50 p-8 md:p-10 flex flex-col justify-between hover:border-white/50 transition-colors duration-700 reveal" style="transition-delay: 150ms;">
+                    <div>
+                        <div class="flex justify-between items-center mb-8">
+                            <span class="font-serifEn text-2xl italic text-ash">II</span>
+                            <span class="text-[11px] tracking-[0.25em] text-ash border border-white/20 px-3 py-1">18:30 — 20:00</span>
+                        </div>
+                        <div class="overflow-hidden mb-8 bg-black h-48">
+                            <img 
+                                src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80" 
+                                onerror="this.src='https://placehold.co/600x400/141414/888888?text=PROGRAM+II'"
+                                alt="夜間建築プライベートツアー" 
+                                class="w-full h-full object-cover monochrome-arch"
+                            >
+                        </div>
+                        <h3 class="text-lg md:text-xl font-medium tracking-[0.18em] mb-4">
+                            夜間建築ガイドツアー
+                        </h3>
+                        <p class="text-xs md:text-sm text-alabaster/70 leading-[2.1] tracking-[0.1em]">
+                            設計を手掛けた建築家自らが案内する特別ツアー。通常非公開の地下書庫や黒曜石の茶室など、AI設計アルゴリズムと職人の手仕事が交差する裏側を紐解きます。
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-white/10 text-[11px] tracking-[0.2em] text-ash">
+                        CURATED ARCHITECTURAL WALK
+                    </div>
+                </article>
+
+                <!-- プログラム III -->
+                <article class="group border border-white/15 bg-charcoal/50 p-8 md:p-10 flex flex-col justify-between hover:border-white/50 transition-colors duration-700 reveal" style="transition-delay: 300ms;">
+                    <div>
+                        <div class="flex justify-between items-center mb-8">
+                            <span class="font-serifEn text-2xl italic text-ash">III</span>
+                            <span class="text-[11px] tracking-[0.25em] text-ash border border-white/20 px-3 py-1">20:30 — 22:30</span>
+                        </div>
+                        <div class="overflow-hidden mb-8 bg-black h-48">
+                            <img 
+                                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" 
+                                onerror="this.src='https://placehold.co/600x400/141414/888888?text=PROGRAM+III'"
+                                alt="モノクローム・レセプション" 
+                                class="w-full h-full object-cover monochrome-arch"
+                            >
+                        </div>
+                        <h3 class="text-lg md:text-xl font-medium tracking-[0.18em] mb-4">
+                            漆黒の茶会と対話の夜
+                        </h3>
+                        <p class="text-xs md:text-sm text-alabaster/70 leading-[2.1] tracking-[0.1em]">
+                            竹炭を用いた漆黒の和菓子と、白磁の器に注がれる玉露のペアリング。モノクロームの世界観を味覚へと拡張する、静かな社交のひとときをお届けします。
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-white/10 text-[11px] tracking-[0.2em] text-ash">
+                        MONOCHROME TEA &amp; SALON
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Architecture & Venue (建築・会場概要) — 白ベースセクション -->
+    <section id="venue" class="bg-alabaster text-obsidian py-28 md:py-40 px-6 md:px-14">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+                
+                <!-- 左側：建築データ・スペック -->
+                <div class="lg:col-span-5 space-y-8 reveal">
+                    <span class="font-serifEn text-xs tracking-[0.35em] text-ash block">03 / ARCHITECTURE &amp; VENUE</span>
+                    <h2 class="text-2xl md:text-3xl font-medium tracking-[0.2em] leading-relaxed">
+                        白黒の邸宅<br>
+                        <span class="font-serifEn text-xl tracking-[0.25em] font-normal">VILLA MONOCHROME</span>
+                    </h2>
+                    <p class="text-xs md:text-sm leading-[2.2] tracking-[0.12em] text-obsidian/80">
+                        東京都港区南青山の閑静な路地の奥に佇む、地上2階・地下1階のプライベートレジデンス。外部の喧騒を完全に遮断する白いコンクリート打ち放しの外壁と、内部に広がる漆黒の回廊が劇的な対比を生み出します。
+                    </p>
+
+                    <!-- スペックリスト -->
+                    <dl class="border-t border-obsidian/20 text-xs md:text-sm tracking-[0.12em]">
+                        <div class="py-4 border-b border-obsidian/15 flex justify-between">
+                            <dt class="text-ash">開催日程</dt>
+                            <dd class="font-medium">2026年12月24日(木) — 26日(土)</dd>
+                        </div>
+                        <div class="py-4 border-b border-obsidian/15 flex justify-between">
+                            <dt class="text-ash">所在地</dt>
+                            <dd class="font-medium">東京都港区南青山（詳細は招待状にて案内）</dd>
+                        </div>
+                        <div class="py-4 border-b border-obsidian/15 flex justify-between">
+                            <dt class="text-ash">入場料</dt>
+                            <dd class="font-medium">無料（完全事前予約・審査制）</dd>
+                        </div>
+                        <div class="py-4 border-b border-obsidian/15 flex justify-between">
+                            <dt class="text-ash">ドレスコード</dt>
+                            <dd class="font-medium">モノトーン（黒・白・無彩色）推奨</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- 右側：大きな建築外観ビジュアル -->
+                <div class="lg:col-span-7 reveal" style="transition-delay: 200ms;">
+                    <div class="relative group overflow-hidden bg-obsidian shadow-2xl">
+                        <img 
+                            src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=85" 
+                            onerror="this.src='https://placehold.co/1200x800/111111/ffffff?text=VILLA+MONOCHROME'"
+                            alt="白黒の邸宅の外観" 
+                            class="w-full h-[380px] md:h-[520px] object-cover monochrome-arch"
+                        >
+                        <div class="absolute bottom-0 right-0 bg-obsidian text-alabaster px-6 py-4 text-[11px] tracking-[0.25em]">
+                            AI-ASSISTED GENERATIVE ARCHITECTURE
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Reservation (参加予約フォーム) — 漆黒ベースセクション -->
+    <section id="reservation" class="bg-obsidian text-alabaster py-28 md:py-40 px-6 md:px-14 border-t border-white/10">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <span class="font-serifEn text-xs tracking-[0.35em] text-ash block mb-4">04 / INVITATION &amp; RESERVATION</span>
+                <h2 class="text-2xl md:text-4xl font-medium tracking-[0.25em] mb-6">ご招待の予約申請</h2>
+                <p class="text-xs md:text-sm text-alabaster/70 leading-[2.2] tracking-[0.12em]">
+                    空間の静謐さを保つため、各回のご入場人数を厳格に制限しております。<br>
+                    下記よりご希望の日時をお申し込みください。確認後、電子招待状と詳しい所在地をお送りいたします。
+                </p>
+            </div>
+
+            <!-- 予約フォーム -->
+            <form id="reservationForm" class="space-y-8 border border-white/20 p-8 md:p-14 bg-charcoal/40 reveal" novalidate>
+                
+                <!-- お名前 -->
+                <div>
+                    <label for="guestName" class="block text-xs tracking-[0.25em] text-alabaster/90 mb-3">
+                        お名前 <span class="text-ash text-[10px] ml-2">REQUIRED</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="guestName" 
+                        name="guestName" 
+                        required
+                        placeholder="例：黒川 凛"
+                        class="w-full bg-transparent border-b border-white/30 py-3 px-1 text-sm md:text-base text-white placeholder-white/25 focus:outline-none focus:border-white transition-colors"
+                    >
+                    <p id="nameError" class="hidden text-xs text-white/90 mt-2 tracking-[0.1em]">※ お名前をご入力ください。</p>
+                </div>
+
+                <!-- メールアドレス -->
+                <div>
+                    <label for="guestEmail" class="block text-xs tracking-[0.25em] text-alabaster/90 mb-3">
+                        メールアドレス <span class="text-ash text-[10px] ml-2">REQUIRED</span>
+                    </label>
+                    <input 
+                        type="email" 
+                        id="guestEmail" 
+                        name="guestEmail" 
+                        required
+                        placeholder="example@noir-et-blanc.jp"
+                        class="w-full bg-transparent border-b border-white/30 py-3 px-1 text-sm md:text-base text-white placeholder-white/25 focus:outline-none focus:border-white transition-colors font-serifEn tracking-[0.15em]"
+                    >
+                    <p id="emailError" class="hidden text-xs text-white/90 mt-2 tracking-[0.1em]">※ 有効なメールアドレスをご入力ください。</p>
+                </div>
+
+                <!-- 希望プログラム・日時 & ご同伴人数 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <label for="programSelect" class="block text-xs tracking-[0.25em] text-alabaster/90 mb-3">
+                            ご希望のプログラム
+                        </label>
+                        <select 
+                            id="programSelect" 
+                            name="programSelect"
+                            class="w-full bg-charcoal border-b border-white/30 py-3 px-1 text-sm text-white focus:outline-none focus:border-white transition-colors"
+                        >
+                            <option value="I. 黄昏の陰影鑑賞会 (16:00〜)">I. 黄昏の陰影鑑賞会 (16:00〜)</option>
+                            <option value="II. 夜間建築ガイドツアー (18:30〜)">II. 夜間建築ガイドツアー (18:30〜)</option>
+                            <option value="III. 漆黒の茶会と対話の夜 (20:30〜)">III. 漆黒の茶会と対話の夜 (20:30〜)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="guestCount" class="block text-xs tracking-[0.25em] text-alabaster/90 mb-3">
+                            ご来場人数
+                        </label>
+                        <select 
+                            id="guestCount" 
+                            name="guestCount"
+                            class="w-full bg-charcoal border-b border-white/30 py-3 px-1 text-sm text-white focus:outline-none focus:border-white transition-colors"
+                        >
+                            <option value="1名様">1名様</option>
+                            <option value="2名様（ご同伴1名）">2名様（ご同伴1名）</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 備考・メッセージ -->
+                <div>
+                    <label for="guestNote" class="block text-xs tracking-[0.25em] text-alabaster/90 mb-3">
+                        ご要望・メッセージ <span class="text-ash text-[10px] ml-2">OPTIONAL</span>
+                    </label>
+                    <textarea 
+                        id="guestNote" 
+                        name="guestNote" 
+                        rows="3"
+                        placeholder="建築に関するご関心や、アレルギー等がございましたらご記入ください。"
+                        class="w-full bg-transparent border-b border-white/30 py-3 px-1 text-sm text-white placeholder-white/25 focus:outline-none focus:border-white transition-colors resize-none"
+                    ></textarea>
+                </div>
+
+                <!-- 送信ボタン -->
+                <div class="pt-6 text-center">
+                    <button 
+                        type="submit"
+                        class="w-full sm:w-auto min-w-[280px] border border-white bg-white text-obsidian px-12 py-4 text-xs md:text-sm tracking-[0.3em] font-medium hover:bg-transparent hover:text-white transition-all duration-500 cursor-pointer"
+                    >
+                        招待を申し込む
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- 予約完了モーダル（alertの代わりとなるエレガントな確認画面） -->
+    <div id="confirmationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/90 backdrop-blur-sm px-6">
+        <div class="bg-charcoal border border-white/30 max-w-lg w-full p-10 md:p-14 text-center relative shadow-2xl transform transition-all">
+            <span class="font-serifEn text-xs tracking-[0.35em] text-ash block mb-4">RESERVATION RECEIVED</span>
+            <h3 class="text-xl md:text-2xl font-medium tracking-[0.2em] text-alabaster mb-6">
+                ご予約申請を承りました
+            </h3>
+            <div class="w-10 h-[1px] bg-white/30 mx-auto mb-6"></div>
+            <p id="modalMessage" class="text-xs md:text-sm text-alabaster/80 leading-[2.2] tracking-[0.12em] mb-8">
+                <!-- JSで動的に内容を挿入 -->
+            </p>
+            <button 
+                id="closeModalBtn"
+                class="border border-white/60 px-10 py-3 text-xs tracking-[0.25em] text-alabaster hover:bg-white hover:text-obsidian transition-colors duration-300 cursor-pointer"
+            >
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- 6. Footer -->
+    <footer class="bg-obsidian text-alabaster border-t border-white/10 py-16 px-6 md:px-14">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <p class="font-serifEn text-lg tracking-[0.3em]">NOIR ET BLANC</p>
+                <p class="text-[11px] tracking-[0.2em] text-ash mt-2">白黒の邸宅 — PRIVATE ARCHITECTURAL EXHIBITION</p>
+            </div>
+            
+            <div class="flex space-x-8 text-xs tracking-[0.2em] text-ash">
+                <a href="#concept" class="hover:text-white transition-colors">思想</a>
+                <a href="#program" class="hover:text-white transition-colors">催事</a>
+                <a href="#venue" class="hover:text-white transition-colors">建築</a>
+                <a href="#reservation" class="hover:text-white transition-colors">予約</a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-12 pt-8 border-t border-white/5 text-center md:text-right">
+            <p class="font-serifEn text-[11px] tracking-[0.25em] text-ash">
+                &copy; 2026 VILLA MONOCHROME. ALL RIGHTS RESERVED.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript：スクロールアニメーション・ヘッダー制御・フォーム処理 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. スクロールに応じたフェードインアニメーション (Intersection Observer)
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 2. スクロール時のナビゲーションバー背景変化
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 60) {
+                    navbar.classList.add('bg-obsidian/90', 'backdrop-blur-md', 'border-white/10', 'py-4');
+                    navbar.classList.remove('py-6', 'border-transparent');
+                } else {
+                    navbar.classList.remove('bg-obsidian/90', 'backdrop-blur-md', 'border-white/10', 'py-4');
+                    navbar.classList.add('py-6', 'border-transparent');
+                }
+            });
+
+            // 3. 予約フォームのバリデーションと確認モーダル表示
+            const form = document.getElementById('reservationForm');
+            const nameInput = document.getElementById('guestName');
+            const emailInput = document.getElementById('guestEmail');
+            const programSelect = document.getElementById('programSelect');
+            const guestCount = document.getElementById('guestCount');
+            
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            
+            const modal = document.getElementById('confirmationModal');
+            const modalMessage = document.getElementById('modalMessage');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                // 名前の検証
+                if (!nameInput.value.trim()) {
+                    nameError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    nameError.classList.add('hidden');
+                }
+
+                // メールアドレスの簡易検証
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(emailInput.value.trim())) {
+                    emailError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    emailError.classList.add('hidden');
+                }
+
+                if (isValid) {
+                    // 確認メッセージの組み立て
+                    const guestName = nameInput.value.trim();
+                    const selectedProgram = programSelect.value;
+                    const count = guestCount.value;
+
+                    modalMessage.innerHTML = `
+                        ${guestName} 様<br><br>
+                        <strong>「${selectedProgram}」</strong>（${count}）でのご予約申請を受け付けました。<br>
+                        ご入力いただいたメールアドレス宛に、招待状のご案内をお送りいたします。
+                    `;
+
+                    // モーダルを表示
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    form.reset();
+                }
+            });
+
+            // モーダルを閉じる処理
+            const closeModal = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+
+            closeModalBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
